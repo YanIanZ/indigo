@@ -17,10 +17,10 @@ public class Indigo {
 
             switch (scanner.nextLine().trim()) {
                 case "1":
-                    System.out.println("Login Admin menunggu implementasi Paket A.");
+                    System.out.println("Login Admin belum tersedia.");
                     break;
                 case "2":
-                    System.out.println("Login Kasir menunggu implementasi Paket A.");
+                    System.out.println("Login Kasir belum tersedia.");
                     break;
                 case "0":
                     return;
