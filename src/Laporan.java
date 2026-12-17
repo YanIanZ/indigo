@@ -8,4 +8,9 @@ class Laporan {
     //    semua transaksi terisi dan tampilkan yang cocok dengan ID pelanggan.
     // 4. Hitung pemasukan dengan menjumlah tagihan transaksi yang tersimpan.
     //    Untuk rekap status, hitung pelanggan aktif yang lunas dan belum lunas.
+
+
+
+
+    //test cek 1 2 3
 }
