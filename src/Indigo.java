@@ -7,7 +7,7 @@ public class Indigo {
         }
     }
 
-    // Hint:
+    // Hint: JANCOK!
     // 1. Buat satu objek untuk tiap class fitur sebelum perulangan menu agar data bertahan.
     // 2. Ganti pesan sementara pada case "1" dan "2" dengan pemeriksaan akun
     //    latihan. Bandingkan username dan password menggunakan .equals().
