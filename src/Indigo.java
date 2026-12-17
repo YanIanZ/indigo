@@ -1,15 +1,15 @@
 import java.util.Scanner;
 
-public class Meitu {
+public class Indigo {
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
-            new Meitu().jalankan(scanner);
+            new Indigo().jalankan(scanner);
         }
     }
 
     void jalankan(Scanner scanner) {
         while (true) {
-            System.out.println("\n=== MEITU ===\n1. Login Admin\n2. Login Kasir\n0. Keluar");
+            System.out.println("\n=== INDIGO ===\n1. Login Admin\n2. Login Kasir\n0. Keluar");
             System.out.print("Pilihan: ");
             if (!scanner.hasNextLine()) {
                 return;

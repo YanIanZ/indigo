@@ -1,4 +1,4 @@
-# Alur lengkap Meitu
+# Alur lengkap Indigo
 
 ## 1. Masuk dan memilih menu
 
@@ -56,7 +56,7 @@ Kode dan ID tetap unik selama sesi. Entri nonaktif tetap menggunakan slotnya. Ka
 
 | Paket | Kesepakatan input dan keluaran |
 | --- | --- |
-| A → B–E | Sediakan satu `Scanner` dan panggil method fitur dari menu. Setujui nama method sebelum mengubah `Meitu.java`. |
+| A → B–E | Sediakan satu `Scanner` dan panggil method fitur dari menu. Setujui nama method sebelum mengubah `Indigo.java`. |
 | B → C/D/E | Cari paket dari kode. Kembalikan indeks atau `-1`. Sediakan pembacaan harga, kecepatan, dan status. |
 | C → B/D/E | Cari pelanggan dari ID. Kembalikan indeks atau `-1`. Sediakan pembacaan status, tagihan, kode paket kini/berikutnya, dan pemeriksaan pemakaian paket. |
 | D → E | Kirim data transaksi. Pencatat mengembalikan indeks baru atau `-1`. D baru menandai lunas setelah mendapat indeks valid. |

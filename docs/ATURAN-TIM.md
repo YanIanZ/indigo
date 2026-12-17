@@ -1,4 +1,4 @@
-# Aturan tim dan GitHub Meitu
+# Aturan tim dan GitHub Indigo
 
 Tim terdiri dari **lima anggota**. Masing-masing memegang satu paket utama, memiliki bagian kode sendiri, dan ikut review satu paket lain.
 
