@@ -1,6 +1,6 @@
 # Indigo
 
-Kerangka tugas besar Algoritma Pemrograman dengan Java. Indigo adalah aplikasi kasir layanan internet berbasis terminal.
+Kerangka tugas besar Algoritma Pemrograman dengan Java. Indigo adalah aplikasi kasir layanan internet berbasis terminal. Halo Ganteng Welcome!
 
 ## Menjalankan
 
