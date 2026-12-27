@@ -47,4 +47,50 @@ class PaketInternet {
         jumlah++; 
         return true;
     }
+    //Daftar Paket Internet yang tersedia
+    void tampilkanKatalog() {
+        System.out.printf("%-6s %-12s %-10s %-10s %s%n", "Kode", "Nama", "Kecepatan", "Harga", "Status");
+        for (int i = 0; i < jumlah; i++) {
+            String status = aktif[i] ? "Aktif" : "Nonaktif";
+            System.out.printf("%-6s %-12s %-10s %-10d %s%n", kode[i], nama[i],
+                    kecepatan[i] + " Mbps", harga[i], status);
+        }
+    }
+
+    boolean ubahPaket(String kodeCari, String namaBaru, int mbps, int hargaBaru) {
+        int i = cariPaket(kodeCari);
+        if (i == -1) {
+            System.out.println("Paket tidak ditemukan.");
+            return false;
+        }
+        if (namaBaru.isBlank() || mbps <= 0 || hargaBaru <= 0) {
+            System.out.println("Data paket tidak valid (nama, kecepatan, atau harga).");
+            return false;
+        }
+
+        nama[i] = namaBaru;
+        kecepatan[i] = mbps;
+        harga[i] = hargaBaru;
+        return true;
+    }
+
+    // Menonaktifkan paket internet
+    boolean nonaktifkanPaket(String kodeCari, boolean masihDipakai) {
+        int i = cariPaket(kodeCari);
+        if (i == -1) {
+            System.out.println("Paket tidak ditemukan.");
+            return false;
+        }
+        if (!aktif[i]) {
+            System.out.println("Paket sudah nonaktif.");
+            return false;
+        }
+        if (masihDipakai) {
+            System.out.println("Paket masih dipakai (saat ini atau untuk bulan depan), tidak bisa dinonaktifkan.");
+            return false;
+        }
+
+        aktif[i] = false; // Mengubah status menjadi nonaktif
+        return true;
+    }
 }
