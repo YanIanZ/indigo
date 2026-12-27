@@ -93,4 +93,16 @@ class PaketInternet {
         aktif[i] = false; // Mengubah status menjadi nonaktif
         return true;
     }
+
+    boolean isAktif(int indeks) {
+        return indeks >= 0 && indeks < jumlah && aktif[indeks];
+    }
+
+    int getHarga(int indeks) {
+        return harga[indeks];
+    }
+
+    int getKecepatan(int indeks) {
+        return kecepatan[indeks];
+    }
 }
