@@ -12,12 +12,12 @@ class PaketInternet {
     //    masih dipakai pelanggan aktif sekarang atau pada rencana bulan depan.
     private static final int MAKS = 50;
 
-    // Daftar paket bawaan
+    // Daftar paket 
     private static final String[] OPSI_NAMA = {"Hemat", "Keluarga", "Streaming", "Gamer", "Bisnis"};
     private static final int[] OPSI_MBPS = {10, 20, 30, 50, 100};
     private static final int[] OPSI_HARGA = {150000, 220000, 280000, 380000, 650000};
 
-    // Indeks yang sama pada semua array mewakili satu paket
+    
     private final String[] kode = new String[MAKS];
     private final String[] nama = new String[MAKS];
     private final int[] kecepatan = new int[MAKS];        // Mbps
@@ -27,7 +27,7 @@ class PaketInternet {
     private final int[] pemakaiBulanDepan = new int[MAKS];
     private int jumlah = 0;
 
-    // Katalog langsung terisi saat program dijalankan (P01 - P05)
+    //Katalog Paket Waipi
     PaketInternet() {
         for (int i = 0; i < OPSI_NAMA.length; i++) {
             tambahPaket("P0" + (i + 1), OPSI_NAMA[i], OPSI_MBPS[i], OPSI_HARGA[i]);
