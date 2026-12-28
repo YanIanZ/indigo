@@ -12,10 +12,12 @@ class PaketInternet {
     //    masih dipakai pelanggan aktif sekarang atau pada rencana bulan depan.
     private static final int MAKS = 50;
 
+    // Daftar paket bawaan
     private static final String[] OPSI_NAMA = {"Hemat", "Keluarga", "Streaming", "Gamer", "Bisnis"};
     private static final int[] OPSI_MBPS = {10, 20, 30, 50, 100};
     private static final int[] OPSI_HARGA = {150000, 220000, 280000, 380000, 650000};
 
+    // Indeks yang sama pada semua array mewakili satu paket
     private final String[] kode = new String[MAKS];
     private final String[] nama = new String[MAKS];
     private final int[] kecepatan = new int[MAKS];        // Mbps
@@ -25,7 +27,14 @@ class PaketInternet {
     private final int[] pemakaiBulanDepan = new int[MAKS];
     private int jumlah = 0;
 
-    //Pencarian
+    // Katalog langsung terisi saat program dijalankan (P01 - P05)
+    PaketInternet() {
+        for (int i = 0; i < OPSI_NAMA.length; i++) {
+            tambahPaket("P0" + (i + 1), OPSI_NAMA[i], OPSI_MBPS[i], OPSI_HARGA[i]);
+        }
+    }
+
+    // Pencarian
     int cariPaket(String kodeCari) {
         for (int i = 0; i < jumlah; i++) {
             if (kode[i].equalsIgnoreCase(kodeCari)) {
@@ -35,7 +44,7 @@ class PaketInternet {
         return -1;
     }
 
-    //Tambah paket 
+    // Tambah paket
     void tambahPaket(Scanner scanner) {
         System.out.println("\n-- Pilihan Paket Internet WiFi --");
         for (int i = 0; i < OPSI_NAMA.length; i++) {
@@ -49,11 +58,30 @@ class PaketInternet {
             return;
         }
         int p = pilihan - 1;
-        String kodeBaru = bacaTeks(scanner, "Kode paket (contoh P01): ");
+        String kodeBaru = bacaTeks(scanner, "Kode paket baru (contoh P06): ");
         if (tambahPaket(kodeBaru, OPSI_NAMA[p], OPSI_MBPS[p], OPSI_HARGA[p])) {
             System.out.println("Paket berhasil ditambahkan.");
         }
     }
+
+    // Di PaketInternet.java
+    boolean nonaktifkanPaket(String kodeCari, Pelanggan pelanggan) {
+    int i = cariPaket(kodeCari);
+    if (i == -1) {
+        System.out.println("Paket tidak ditemukan.");
+        return false;
+    }
+    if (!aktif[i]) {
+        System.out.println("Paket sudah nonaktif.");
+        return false;
+    }
+    if (masihDipakai(i) || (pelanggan != null && pelanggan.paketMasihDipakai(kode[i]))) {
+        System.out.println("Paket masih dipakai pelanggan, tidak bisa dinonaktifkan.");
+        return false;
+    }
+    aktif[i] = false;
+    return true;
+}
 
     boolean tambahPaket(String kodeBaru, String namaBaru, int mbps, int hargaBaru) {
         if (jumlah == MAKS) {
@@ -75,7 +103,7 @@ class PaketInternet {
         return true;
     }
 
-    //Katalog 
+    // Katalog
     void tampilkanKatalog() {
         System.out.println("\n-- Paket Tersedia --");
         tampilkanStatus(true);
@@ -96,7 +124,7 @@ class PaketInternet {
         if (!ada) System.out.println("(kosong)");
     }
 
-    //Ubah paket 
+    // Ubah paket
     void ubahPaket(Scanner scanner) {
         String kodeCari = bacaTeks(scanner, "Kode paket: ");
         if (cariPaket(kodeCari) == -1) {
@@ -125,7 +153,7 @@ class PaketInternet {
         return true;
     }
 
-    //Cancel Paket
+    // Cancel paket
     void nonaktifkanPaket(Scanner scanner) {
         String kodeCari = bacaTeks(scanner, "Kode paket: ");
         if (nonaktifkanPaket(kodeCari)) {
@@ -151,6 +179,7 @@ class PaketInternet {
         return true;
     }
 
+    // Pemakaian paket 
     boolean masihDipakai(int i) {
         return pemakaiSekarang[i] > 0 || pemakaiBulanDepan[i] > 0;
     }
@@ -179,13 +208,6 @@ class PaketInternet {
         }
         pemakai[i]--;
         return true;
-    }
-
-    private void aturPemakaian(Scanner scanner, boolean ambil) {
-        String kodeCari = bacaTeks(scanner, "Kode paket: ");
-        boolean bulanDepan = bacaTeks(scanner, "Untuk bulan depan? (y/n): ").equalsIgnoreCase("y");
-        boolean berhasil = ambil ? ambilPaket(kodeCari, bulanDepan) : lepasPaket(kodeCari, bulanDepan);
-        if (berhasil) System.out.println("Data pemakaian diperbarui.");
     }
 
     boolean isAktif(int i) {
@@ -219,31 +241,6 @@ class PaketInternet {
                 return Integer.parseInt(bacaTeks(scanner, label));
             } catch (NumberFormatException e) {
                 System.out.println("Input harus berupa angka!");
-            }
-        }
-    }
-
-    //uji coba ini van . Hapus kalau udah kamu gabung sama menu kelompok.
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        PaketInternet paket = new PaketInternet();
-        while (true) {
-            System.out.println("1.Tambah");
-            System.out.println("2.Katalog");
-            System.out.println("3.Ubah");
-            System.out.println("4.Hapus");
-            System.out.println("5.Ambil Paket");
-            System.out.println("6.Berhentikan Paket");
-            System.out.println("0.Keluar");
-            switch (paket.bacaAngka(scanner, "Menu: ")) {
-                case 1: paket.tambahPaket(scanner); break;
-                case 2: paket.tampilkanKatalog(); break;
-                case 3: paket.ubahPaket(scanner); break;
-                case 4: paket.nonaktifkanPaket(scanner); break;
-                case 5: paket.aturPemakaian(scanner, true); break;
-                case 6: paket.aturPemakaian(scanner, false); break;
-                case 0: return;
-                default: System.out.println("Menu tidak ada.");
             }
         }
     }
