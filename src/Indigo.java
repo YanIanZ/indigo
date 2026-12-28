@@ -7,7 +7,6 @@ public class Indigo {
         }
     }
 
-    // Hint: JANCOK!
     // 1. Buat satu objek untuk tiap class fitur sebelum perulangan menu agar data
     // bertahan.
     // 2. Ganti pesan sementara pada case "1" dan "2" dengan pemeriksaan akun
@@ -46,14 +45,32 @@ public class Indigo {
             }
         }
 
-        System.out.print("Masukan Tahun: ");
-        int tahun = scanner.nextInt();
+        int tahun = 0;
+
+        while (tahun == 0) {
+
+            System.out.print("Masukkan tahun: ");
+
+            if (scanner.hasNextInt()) {
+                tahun = scanner.nextInt();
+
+                if (tahun <= 0) {
+                    System.out.println("Tahun harus lebih dari 0!");
+                    tahun = 0;
+                }
+
+            } else {
+                System.out.println("Input harus berupa angka!");
+                scanner.nextLine();
+            }
+        }
 
         scanner.nextLine();
 
         System.out.println("Periode: " + bulan + "/" + tahun);
 
         PaketInternet paket = new PaketInternet();
+        Pelanggan pelanggan = new Pelanggan();
 
         while (true) {
             System.out.println("\n=== INDIGO ===\n1. Login Admin\n2. Login User\n0. Keluar");
@@ -74,7 +91,7 @@ public class Indigo {
 
                     if (inputUsernameAdmin.equals(usernameAdmin) && inputPasswordAdmin.equals(passwordAdmin)) {
                         System.out.println("Login Admin berhasil!");
-                        menuAdmin(scanner, paket);
+                        menuAdmin(scanner, paket, pelanggan);
                     } else {
                         System.out.println("Username atau password salah.");
                     }
@@ -90,7 +107,7 @@ public class Indigo {
 
                     if (inputUsernameUser.equals(usernameUser) && inputPasswordUser.equals(passwordUser)) {
                         System.out.println("Login User berhasil!");
-                        menuUser(scanner, paket);
+                        menuUser(scanner, paket, pelanggan);
                     } else {
                         System.out.println("Username atau password salah.");
                     }
@@ -103,7 +120,7 @@ public class Indigo {
         }
     }
 
-    void menuAdmin(Scanner scanner, PaketInternet paket) {
+    void menuAdmin(Scanner scanner, PaketInternet paket, Pelanggan pelanggan) {
 
         while (true) {
             System.out.println("\n=== MENU ADMIN INDIGO ===");
@@ -116,7 +133,7 @@ public class Indigo {
             System.out.println("0. Logout");
 
             System.out.print("Pilihan: ");
-            String pilihan = scanner.nextLine();
+            String pilihan = scanner.nextLine().trim();
 
             switch (pilihan) {
                 case "1":
@@ -136,7 +153,7 @@ public class Indigo {
                     break;
 
                 case "5":
-                    System.out.println("Fitur Lihat Data Pelanggan");
+                    pelanggan.tampilkanDaftarPelanggan();
                     break;
 
                 case "6":
@@ -153,7 +170,7 @@ public class Indigo {
         }
     }
 
-    void menuUser(Scanner scanner, PaketInternet paket) {
+    void menuUser(Scanner scanner, PaketInternet paket, Pelanggan pelanggan) {
 
         while (true) {
             System.out.println("\n=== MENU USER INDIGO ===");
@@ -166,7 +183,7 @@ public class Indigo {
             System.out.println("0. Logout");
 
             System.out.print("Pilihan: ");
-            String pilihan = scanner.nextLine();
+            String pilihan = scanner.nextLine().trim();
 
             switch (pilihan) {
                 case "1":
@@ -174,11 +191,49 @@ public class Indigo {
                     break;
 
                 case "2":
-                    System.out.println("Fitur Daftarkan Pelanggan");
+                    System.out.println("\n=== DAFTAR PELANGGAN ===");
+
+                    System.out.print("ID Pelanggan: ");
+                    String idBaru = scanner.nextLine();
+
+                    System.out.print("Nama Pelanggan: ");
+                    String namaBaru = scanner.nextLine();
+
+                    System.out.print("Alamat Pelanggan: ");
+                    String alamatBaru = scanner.nextLine();
+
+                    paket.tampilkanKatalog();
+
+                    System.out.print("Kode Paket: ");
+                    String kodePaket = scanner.nextLine();
+
+                    boolean berhasil = pelanggan.daftarkanPelanggan(
+                            idBaru, namaBaru, alamatBaru, kodePaket, paket);
+
+                    if (berhasil) {
+                        System.out.println("Pelanggan berhasil didaftarkan!");
+                    }
+
                     break;
 
                 case "3":
-                    System.out.println("Fitur Upgrade Paket Pelanggan");
+                    System.out.println("\n=== UPGRADE PAKET PELANGGAN ===");
+
+                    System.out.print("ID Pelanggan: ");
+                    String idUpgrade = scanner.nextLine();
+
+                    paket.tampilkanKatalog();
+
+                    System.out.print("Kode Paket Baru: ");
+                    String kodeUpgrade = scanner.nextLine();
+
+                    boolean berhasilUpgrade = pelanggan.ajukanUpgrade(
+                            idUpgrade, kodeUpgrade, paket);
+
+                    if (berhasilUpgrade) {
+                        System.out.println("Upgrade paket berhasil dijadwalkan!");
+                    }
+
                     break;
 
                 case "4":
