@@ -120,7 +120,7 @@ public class Indigo {
 
             switch (pilihan) {
                 case "1":
-                    paket.tampilkanKatalog();
+                    paket.tambahPaket(scanner);
                     break;
 
                 case "2":
@@ -128,11 +128,11 @@ public class Indigo {
                     break;
 
                 case "3":
-                    System.out.println("Fitur Ubah Paket Internet");
+                    paket.ubahPaket(scanner);
                     break;
 
                 case "4":
-                    System.out.println("Fitur Nonaktifkan Paket");
+                    paket.nonaktifkanPaket(scanner);
                     break;
 
                 case "5":
@@ -170,7 +170,7 @@ public class Indigo {
 
             switch (pilihan) {
                 case "1":
-                    System.out.println("Fitur Lihat Paket Internet");
+                    paket.tampilkanKatalog();
                     break;
 
                 case "2":
