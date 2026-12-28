@@ -154,7 +154,7 @@ class PaketInternet {
     }
 
     // Cancel paket
-    void nonaktifkanPaket(Scanner scanner) {
+    void nonaktifkanPaket(Scanner scanner, Pelanggan pelanggan) {
         String kodeCari = bacaTeks(scanner, "Kode paket: ");
         if (nonaktifkanPaket(kodeCari)) {
             System.out.println("Paket dinonaktifkan.");

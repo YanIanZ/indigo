@@ -21,8 +21,8 @@ public class Indigo {
         String usernameAdmin = "admin";
         String passwordAdmin = "admin123";
 
-        String usernameUser = "user";
-        String passwordUser = "user123";
+        String usernameUser = "kasir";
+        String passwordUser = "kasir123";
 
         System.out.println("Selamat datang di Indigo!");
 
@@ -97,7 +97,7 @@ public class Indigo {
                     }
                     break;
                 case "2":
-                    System.out.println("\n=== LOGIN USER ===");
+                    System.out.println("\n=== LOGIN KASIR ===");
 
                     System.out.print("Username: ");
                     String inputUsernameUser = scanner.nextLine();
@@ -106,7 +106,7 @@ public class Indigo {
                     String inputPasswordUser = scanner.nextLine();
 
                     if (inputUsernameUser.equals(usernameUser) && inputPasswordUser.equals(passwordUser)) {
-                        System.out.println("Login User berhasil!");
+                        System.out.println("Login Kasir berhasil!");
                         menuUser(scanner, paket, pelanggan);
                     } else {
                         System.out.println("Username atau password salah.");
@@ -149,7 +149,7 @@ public class Indigo {
                     break;
 
                 case "4":
-                    paket.nonaktifkanPaket(scanner);
+                    paket.nonaktifkanPaket(scanner, pelanggan);
                     break;
 
                 case "5":
@@ -173,7 +173,7 @@ public class Indigo {
     void menuUser(Scanner scanner, PaketInternet paket, Pelanggan pelanggan) {
 
         while (true) {
-            System.out.println("\n=== MENU USER INDIGO ===");
+            System.out.println("\n=== MENU KASIR INDIGO ===");
             System.out.println("1. Lihat Paket Internet");
             System.out.println("2. Daftarkan Pelanggan");
             System.out.println("3. Upgrade Paket Pelanggan");
