@@ -148,13 +148,8 @@ public class Indigo {
                     paket.ubahPaket(scanner);
                     break;
 
-                // Di Indigo.java (menuAdmin, case "4")
                 case "4":
-                    System.out.print("Kode paket: ");
-                    String kodeNonaktif = scanner.nextLine().trim();
-                    if (paket.nonaktifkanPaket(kodeNonaktif, pelanggan)) {
-                    System.out.println("Paket dinonaktifkan.");
-    }
+                    paket.nonaktifkanPaket(scanner);
                     break;
 
                 case "5":
