@@ -73,7 +73,7 @@ public class Indigo {
         Pelanggan pelanggan = new Pelanggan();
 
         while (true) {
-            System.out.println("\n=== INDIGO ===\n1. Login Admin\n2. Login User\n0. Keluar");
+            System.out.println("\n=== INDIGO ===\n1. Login Admin\n2. Login Kasir\n0. Keluar");
             System.out.print("Pilihan: ");
             if (!scanner.hasNextLine()) {
                 return;
