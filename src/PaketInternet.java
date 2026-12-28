@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 class PaketInternet {
     // Hint:
     // 1. Siapkan array kode, nama, kecepatan, harga, dan status aktif.
@@ -18,13 +20,22 @@ class PaketInternet {
     int cariPaket(String kodeCari) {
         for (int i = 0; i < jumlah; i++) {
             if (kode[i].equals(kodeCari)) {
-                return i; 
+                return i;
             }
         }
-        return -1; 
+        return -1;
     }
 
-        // Tambah paket internet baru
+    void tambahPaket(Scanner scanner) {
+        String kodeBaru = bacaTeks(scanner, "Kode: ");
+        String namaBaru = bacaTeks(scanner, "Nama: ");
+        int mbps = bacaAngka(scanner, "Kecepatan (Mbps): ");
+        int hargaBaru = bacaAngka(scanner, "Harga: ");
+        if (tambahPaket(kodeBaru, namaBaru, mbps, hargaBaru)) {
+            System.out.println("Paket berhasil ditambahkan.");
+        }
+    }
+
     boolean tambahPaket(String kodeBaru, String namaBaru, int mbps, int hargaBaru) {
         if (jumlah == kode.length) {
             System.out.println("Slot paket penuh.");
@@ -43,17 +54,37 @@ class PaketInternet {
         nama[jumlah] = namaBaru;
         kecepatan[jumlah] = mbps;
         harga[jumlah] = hargaBaru;
-        aktif[jumlah] = true; 
-        jumlah++; 
+        aktif[jumlah] = true;
+        jumlah++;
         return true;
     }
-    //Daftar Paket Internet yang tersedia
+
     void tampilkanKatalog() {
-        System.out.printf("%-6s %-12s %-10s %-10s %s%n", "Kode", "Nama", "Kecepatan", "Harga", "Status");
+        System.out.println("\n-- Paket Tersedia --");
+        tampilkanStatus(true);
+        System.out.println("\n-- Paket Tidak Tersedia --");
+        tampilkanStatus(false);
+    }
+
+    private void tampilkanStatus(boolean status) {
+        boolean ada = false;
         for (int i = 0; i < jumlah; i++) {
-            String status = aktif[i] ? "Aktif" : "Nonaktif";
-            System.out.printf("%-6s %-12s %-10s %-10d %s%n", kode[i], nama[i],
-                    kecepatan[i] + " Mbps", harga[i], status);
+            if (aktif[i] == status) {
+                System.out.println(kode[i] + " | " + nama[i] + " | "
+                        + kecepatan[i] + " Mbps | Rp" + harga[i]);
+                ada = true;
+            }
+        }
+        if (!ada) System.out.println("(kosong)");
+    }
+
+    void ubahPaket(Scanner scanner) {
+        String kodeCari = bacaTeks(scanner, "Kode paket: ");
+        String namaBaru = bacaTeks(scanner, "Nama baru: ");
+        int mbps = bacaAngka(scanner, "Kecepatan baru (Mbps): ");
+        int hargaBaru = bacaAngka(scanner, "Harga baru: ");
+        if (ubahPaket(kodeCari, namaBaru, mbps, hargaBaru)) {
+            System.out.println("Paket berhasil diubah.");
         }
     }
 
@@ -74,7 +105,15 @@ class PaketInternet {
         return true;
     }
 
-    // Menonaktifkan paket internet
+    void nonaktifkanPaket(Scanner scanner) {
+        String kodeCari = bacaTeks(scanner, "Kode paket: ");
+        // SEMENTARA: nanti diganti pengecekan dari class Pelanggan
+        String jawab = bacaTeks(scanner, "Masih dipakai pelanggan, sekarang/bulan depan? (y/n): ");
+        if (nonaktifkanPaket(kodeCari, !jawab.equalsIgnoreCase("n"))) {
+            System.out.println("Paket dinonaktifkan.");
+        }
+    }
+
     boolean nonaktifkanPaket(String kodeCari, boolean masihDipakai) {
         int i = cariPaket(kodeCari);
         if (i == -1) {
@@ -90,7 +129,7 @@ class PaketInternet {
             return false;
         }
 
-        aktif[i] = false; // Mengubah status menjadi nonaktif
+        aktif[i] = false;
         return true;
     }
 
@@ -104,5 +143,20 @@ class PaketInternet {
 
     int getKecepatan(int indeks) {
         return kecepatan[indeks];
+    }
+
+    private String bacaTeks(Scanner scanner, String label) {
+        System.out.print(label);
+        return scanner.nextLine().trim();
+    }
+
+    private int bacaAngka(Scanner scanner, String label) {
+        while (true) {
+            try {
+                return Integer.parseInt(bacaTeks(scanner, label));
+            } catch (NumberFormatException e) {
+                System.out.println("Input harus berupa angka!");
+            }
+        }
     }
 }
