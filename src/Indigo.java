@@ -2,9 +2,12 @@ import java.util.Scanner;
 
 public class Indigo {
     public static void main(String[] args) {
-        try (Scanner scanner = new Scanner(System.in)) {
-            new Indigo().jalankan(scanner);
-        }
+        Scanner scanner = new Scanner(System.in);
+
+        Indigo aplikasi = new Indigo();
+        aplikasi.jalankan(scanner);
+
+        scanner.close();
     }
 
     // 1. Buat satu objek untuk tiap class fitur sebelum perulangan menu agar data
@@ -135,6 +138,11 @@ public class Indigo {
             System.out.println("0. Logout");
 
             System.out.print("Pilihan: ");
+
+            if (!scanner.hasNextLine()) {
+                return;
+            }
+
             String pilihan = scanner.nextLine().trim();
 
             switch (pilihan) {
@@ -207,6 +215,11 @@ public class Indigo {
             System.out.println("0. Logout");
 
             System.out.print("Pilihan: ");
+
+            if (!scanner.hasNextLine()) {
+                return;
+            }
+
             String pilihan = scanner.nextLine().trim();
 
             switch (pilihan) {
