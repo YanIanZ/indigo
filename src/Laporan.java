@@ -22,9 +22,9 @@ class Laporan {
     private String[] namaPelanggan;
     private String[] kodePaket;
     private String[] periode;
-    private double[] tagihan;
-    private double[] uangBayar;
-    private double[] kembalian;
+    private int[] tagihan;
+    private int[] uangBayar;
+    private int[] kembalian;
     private int jumlahTransaksi = 0;
 
     Laporan() {
@@ -40,9 +40,9 @@ class Laporan {
         namaPelanggan = new String[kapasitasTransaksi];
         kodePaket = new String[kapasitasTransaksi];
         periode = new String[kapasitasTransaksi];
-        tagihan = new double[kapasitasTransaksi];
-        uangBayar = new double[kapasitasTransaksi];
-        kembalian = new double[kapasitasTransaksi];
+        tagihan = new int[kapasitasTransaksi];
+        uangBayar = new int[kapasitasTransaksi];
+        kembalian = new int[kapasitasTransaksi];
     }
 
     // ===== Pencatat untuk Paket D =====
@@ -189,7 +189,7 @@ class Laporan {
         String teratas = "";
         for (int k = 0; k < jumlahKode; k++) {
             if (jumlahPemakai[k] == terbanyak) {
-                if (!teratas.isEmpty()) {
+                if (teratas.isEmpty()) {
                     teratas = daftarKode[k];
                 } else {
                     teratas = teratas + ", " + daftarKode[k];
