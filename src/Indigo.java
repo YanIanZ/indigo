@@ -129,7 +129,9 @@ public class Indigo {
             System.out.println("3. Ubah Paket Internet");
             System.out.println("4. Nonaktifkan Paket");
             System.out.println("5. Lihat Data Pelanggan");
-            System.out.println("6. Lihat Laporan");
+            System.out.println("6. Ubah Biodata Pelanggan");
+            System.out.println("7. Nonaktifkan Pelanggan");
+            System.out.println("8. Lihat Laporan");
             System.out.println("0. Logout");
 
             System.out.print("Pilihan: ");
@@ -157,6 +159,28 @@ public class Indigo {
                     break;
 
                 case "6":
+                    System.out.println("\n=== UBAH BIODATA PELANGGAN ===");
+                    System.out.print("ID Pelanggan: ");
+                    String idUbah = scanner.nextLine();
+                    System.out.print("Nama baru (kosongkan jika tidak diubah): ");
+                    String namaUbah = scanner.nextLine();
+                    System.out.print("Alamat baru (kosongkan jika tidak diubah): ");
+                    String alamatUbah = scanner.nextLine();
+                    if (pelanggan.ubahBiodata(idUbah, namaUbah, alamatUbah)) {
+                        System.out.println("Biodata pelanggan berhasil diperbarui!");
+                    }
+                    break;
+
+                case "7":
+                    System.out.println("\n=== NONAKTIFKAN PELANGGAN ===");
+                    System.out.print("ID Pelanggan: ");
+                    String idNonaktif = scanner.nextLine();
+                    if (pelanggan.nonaktifkanPelanggan(idNonaktif, paket)) {
+                        System.out.println("Pelanggan berhasil dinonaktifkan!");
+                    }
+                    break;
+
+                case "8":
                     System.out.println("Fitur Lihat Laporan");
                     break;
 

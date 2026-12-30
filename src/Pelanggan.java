@@ -9,14 +9,15 @@ class Pelanggan {
     // 4. Saat upgrade, pastikan paket tujuan aktif dan lebih cepat dari paket
     // saat ini. Ubah hanya kode rencana bulan depan.
     // 5. Saat pelanggan lunas dinonaktifkan, pertahankan ID dan riwayatnya.
-    private final String[] id = new String[50];
-    private final String[] nama = new String[50];
-    private final String[] alamat = new String[50];
-    private final String[] kodePaketSaatIni = new String[50];
-    private final String[] kodePaketBulanDepan = new String[50];
-    private final int[] tagihanBerjalan = new int[50];
-    private final boolean[] aktif = new boolean[50];
-    private final boolean[] lunas = new boolean[50];
+    private static final int MAKS = 30;
+    private final String[] id = new String[MAKS];
+    private final String[] nama = new String[MAKS];
+    private final String[] alamat = new String[MAKS];
+    private final String[] kodePaketSaatIni = new String[MAKS];
+    private final String[] kodePaketBulanDepan = new String[MAKS];
+    private final int[] tagihanBerjalan = new int[MAKS];
+    private final boolean[] aktif = new boolean[MAKS];
+    private final boolean[] lunas = new boolean[MAKS];
     private int jumlah = 0;
 
     int cariPelanggan(String idCari) {
@@ -26,7 +27,7 @@ class Pelanggan {
 
         String idBersih = idCari.trim();
         for (int i = 0; i < jumlah; i++) {
-            if (id[i].equals(idBersih)) {
+            if (id[i].equalsIgnoreCase(idBersih)) {
                 return i;
             }
         }
@@ -36,21 +37,22 @@ class Pelanggan {
 
     boolean daftarkanPelanggan(String idBaru, String namaBaru, String alamatBaru, String kodePaket,
             PaketInternet katalog) {
-        if (jumlah == id.length) {
+        if (jumlah == MAKS) {
             System.out.println("Slot pelanggan penuh.");
             return false;
         }
 
-        if (idBaru == null || idBaru.isBlank() || namaBaru == null || namaBaru.isBlank() || alamatBaru == null
-                || alamatBaru.isBlank() || kodePaket == null || kodePaket.isBlank()) {
+        if (idBaru == null || idBaru.trim().isEmpty() || namaBaru == null || namaBaru.trim().isEmpty()
+                || alamatBaru == null || alamatBaru.trim().isEmpty()
+                || kodePaket == null || kodePaket.trim().isEmpty()) {
             System.out.println("Data pelanggan tidak boleh kosong.");
             return false;
         }
 
-        String idBersih = idBaru.trim();
+        String idBersih = idBaru.trim().toUpperCase();
         String namaBersih = namaBaru.trim();
         String alamatBersih = alamatBaru.trim();
-        String kodePaketBersih = kodePaket.trim();
+        String kodePaketBersih = kodePaket.trim().toUpperCase();
 
         if (cariPelanggan(idBersih) != -1) {
             System.out.println("ID pelanggan sudah digunakan.");
@@ -83,18 +85,64 @@ class Pelanggan {
             return;
         }
 
-        System.out.printf("%-6s %-16s %-18s %-10s %-12s %-10s %-10s %s%n", "ID", "Nama", "Alamat", "Paket",
-                "Bulan Depan", "Tagihan", "Status", "Bayar");
+        System.out.println("ID | Nama | Alamat | Paket | Bulan Depan | Tagihan | Status | Bayar");
         for (int i = 0; i < jumlah; i++) {
-            String statusAktif = aktif[i] ? "Aktif" : "Nonaktif";
-            String statusBayar = lunas[i] ? "Lunas" : "Belum Lunas";
-            System.out.printf("%-6s %-16s %-18s %-10s %-12s %-10d %-10s %s%n", id[i], nama[i], alamat[i],
-                    kodePaketSaatIni[i], kodePaketBulanDepan[i], tagihanBerjalan[i], statusAktif, statusBayar);
+            String statusAktif;
+            if (aktif[i]) {
+                statusAktif = "Aktif";
+            } else {
+                statusAktif = "Nonaktif";
+            }
+
+            String statusBayar;
+            if (lunas[i]) {
+                statusBayar = "Lunas";
+            } else {
+                statusBayar = "Belum Lunas";
+            }
+
+            System.out.println(id[i] + " | " + nama[i] + " | " + alamat[i] + " | "
+                    + kodePaketSaatIni[i] + " | " + kodePaketBulanDepan[i] + " | Rp"
+                    + tagihanBerjalan[i] + " | " + statusAktif + " | " + statusBayar);
         }
     }
 
+    boolean ubahBiodata(String idCari, String namaBaru, String alamatBaru) {
+        if (idCari == null || idCari.trim().isEmpty()) {
+            System.out.println("ID pelanggan tidak boleh kosong.");
+            return false;
+        }
+
+        int i = cariPelanggan(idCari);
+        if (i == -1) {
+            System.out.println("Pelanggan tidak ditemukan.");
+            return false;
+        }
+        if (!aktif[i]) {
+            System.out.println("Pelanggan sudah nonaktif.");
+            return false;
+        }
+
+        boolean adaPerubahan = false;
+        if (namaBaru != null && !namaBaru.trim().isEmpty()) {
+            nama[i] = namaBaru.trim();
+            adaPerubahan = true;
+        }
+        if (alamatBaru != null && !alamatBaru.trim().isEmpty()) {
+            alamat[i] = alamatBaru.trim();
+            adaPerubahan = true;
+        }
+
+        if (!adaPerubahan) {
+            System.out.println("Tidak ada data yang diubah.");
+            return false;
+        }
+
+        return true;
+    }
+
     boolean ajukanUpgrade(String idCari, String kodePaketBaru, PaketInternet katalog) {
-        if (idCari == null || kodePaketBaru == null || kodePaketBaru.isBlank()) {
+        if (idCari == null || kodePaketBaru == null || kodePaketBaru.trim().isEmpty()) {
             System.out.println("Data upgrade tidak boleh kosong.");
             return false;
         }
@@ -109,7 +157,7 @@ class Pelanggan {
             return false;
         }
 
-        String kodeBaruBersih = kodePaketBaru.trim();
+        String kodeBaruBersih = kodePaketBaru.trim().toUpperCase();
         int indeksSaatIni = katalog.cariPaket(kodePaketSaatIni[i]);
         int indeksBaru = katalog.cariPaket(kodeBaruBersih);
         if (indeksSaatIni == -1 || indeksBaru == -1 || !katalog.isAktif(indeksBaru)) {
@@ -163,5 +211,69 @@ class Pelanggan {
             }
         }
         return false;
+    }
+
+    // Getter dan penanda status lunas untuk kebutuhan Paket D (Pembayaran) dan Paket E (Laporan).
+    // Indeks i diperoleh dari cariPelanggan(id); setiap method menjaga batas indeks agar aman.
+    int getJumlah() {
+        return jumlah;
+    }
+
+    String getId(int i) {
+        if (i < 0 || i >= jumlah) {
+            return "";
+        }
+        return id[i];
+    }
+
+    String getNama(int i) {
+        if (i < 0 || i >= jumlah) {
+            return "";
+        }
+        return nama[i];
+    }
+
+    String getAlamat(int i) {
+        if (i < 0 || i >= jumlah) {
+            return "";
+        }
+        return alamat[i];
+    }
+
+    String getKodePaketSaatIni(int i) {
+        if (i < 0 || i >= jumlah) {
+            return "";
+        }
+        return kodePaketSaatIni[i];
+    }
+
+    String getKodePaketBulanDepan(int i) {
+        if (i < 0 || i >= jumlah) {
+            return "";
+        }
+        return kodePaketBulanDepan[i];
+    }
+
+    int getTagihan(int i) {
+        if (i < 0 || i >= jumlah) {
+            return 0;
+        }
+        return tagihanBerjalan[i];
+    }
+
+    boolean isAktif(int i) {
+        return i >= 0 && i < jumlah && aktif[i];
+    }
+
+    boolean isLunas(int i) {
+        return i >= 0 && i < jumlah && lunas[i];
+    }
+
+    boolean tandaiLunas(int i) {
+        if (i < 0 || i >= jumlah) {
+            return false;
+        }
+        lunas[i] = true;
+        return true;
     }
 }
