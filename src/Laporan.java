@@ -200,7 +200,7 @@ class Laporan {
 
     }
     // Ubah 150000 jadi "Rp150.000".
-    String formatRupiah(double angka) {
+    String formatRupiah(int angka) {
         String teks = String.valueOf(angka);
         String hasil = "";
         int hitung = 0;
