@@ -27,7 +27,7 @@ class PaketInternet {
     private final int[] pemakaiBulanDepan = new int[MAKS];
     private int jumlah = 0;
 
-    // Katalog P01-P05
+    // Katalog langsung terisi saat program dijalankan (P01 - P05)
     PaketInternet() {
         for (int i = 0; i < OPSI_NAMA.length; i++) {
             tambahPaket("P0" + (i + 1), OPSI_NAMA[i], OPSI_MBPS[i], OPSI_HARGA[i]);
@@ -44,7 +44,7 @@ class PaketInternet {
         return -1;
     }
 
-    // Tambah paket (Manual Admin)
+    // Tambah paket: admin ngisi manual
     void tambahPaket(Scanner scanner) {
         if (jumlah == MAKS) {
             System.out.println("Slot paket penuh.");
@@ -99,7 +99,7 @@ class PaketInternet {
         if (!ada) System.out.println("(kosong)");
     }
 
-    // Katalog Urut
+    // Katalog terurut selection sort
     void tampilkanKatalogUrut(Scanner scanner) {
         int pilihan = bacaAngka(scanner, "Urutkan: 1. Harga  2. Kecepatan : ");
         if (pilihan != 1 && pilihan != 2) {
@@ -196,7 +196,7 @@ class PaketInternet {
         }
     }
 
-    // Pemakaian paket 
+    // Pemakaian paket (dipanggil dari Pelanggan)
     boolean masihDipakai(int i) {
         return pemakaiSekarang[i] > 0 || pemakaiBulanDepan[i] > 0;
     }
@@ -243,9 +243,16 @@ class PaketInternet {
     }
 
     private boolean dataValid(String namaBaru, int mbps, int hargaBaru) {
-        if (namaBaru.isBlank() || mbps <= 0 || hargaBaru < 1000 || hargaBaru > 1000000
-                || hargaBaru % 100 != 0) {
-            System.out.println("Data paket tidak valid (harga Rp1.000 - Rp1.000.000, kelipatan 100).");
+        if (namaBaru.isBlank()) {
+            System.out.println("Nama paket tidak boleh kosong.");
+            return false;
+        }
+        if (mbps <= 0) {
+            System.out.println("Kecepatan harus lebih dari 0 Mbps.");
+            return false;
+        }
+        if (hargaBaru < 1000 || hargaBaru > 1000000 || hargaBaru % 100 != 0) {
+            System.out.println("Harga harus Rp1.000 - Rp1.000.000 dan kelipatan 100.");
             return false;
         }
         return true;
@@ -258,14 +265,24 @@ class PaketInternet {
 
     private int bacaAngka(Scanner scanner, String label) {
         while (true) {
-            System.out.print(label);
-            if (scanner.hasNextInt()) {
-                int angka = scanner.nextInt();
-                scanner.nextLine();
-                return angka;
+            String teks = bacaTeks(scanner, label);
+            if (angkaSemua(teks)) {
+                return Integer.parseInt(teks);
             }
-            System.out.println("Input harus berupa angka!");
-            scanner.nextLine();
+            System.out.println("Input harus berupa angka (maksimal 9 digit)!");
         }
+    }
+
+    // true jika isinya hanya angka, maksimal 9 digit agar muat di int
+    private boolean angkaSemua(String teks) {
+        if (teks.isEmpty() || teks.length() > 9) {
+            return false;
+        }
+        for (int i = 0; i < teks.length(); i++) {
+            if (!Character.isDigit(teks.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 }
