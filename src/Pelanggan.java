@@ -270,7 +270,7 @@ class Pelanggan {
     }
 
     boolean tandaiLunas(int i) {
-        if (i < 0 || i >= jumlah) {
+        if (i < 0 || i >= jumlah || !aktif[i]) {
             return false;
         }
         lunas[i] = true;
