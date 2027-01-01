@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 class Pembayaran {
     // Hint:
     // 1. Cari pelanggan lewat Pelanggan. Tolak jika ID tidak ditemukan,
@@ -120,5 +122,10 @@ class Pembayaran {
             bulanDepan = 1;
             tahunDepan = tahun + 1;
         }
- 
+        System.out.println("Nama        : " + pelanggan.getNama(i));
+        System.out.println("Periode     : " + bulanDepan + "/" + tahunDepan);
+        System.out.println("Tarif paket : Rp" + tarif);
+        System.out.println("Tunggakan   : Rp" + tunggakan);
+        System.out.println("Denda 5%    : Rp" + denda);
+        System.out.println("Perkiraan   : Rp" + (tarif + tunggakan + denda));
 }
